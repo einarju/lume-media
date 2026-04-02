@@ -1,0 +1,1066 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lume Media — Tu web, lista antes de pagar</title>
+  <meta name="description" content="Creamos la web de tu negocio y te la mostramos gratis antes de que pagues nada. €297 activación + €49/mes. Sin contratos, sin riesgo." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy: #0A0F1E;
+      --navy-light: #111827;
+      --navy-card: #131929;
+      --navy-border: #1e2d4a;
+      --blue: #4F8EF7;
+      --blue-hover: #3a7ce6;
+      --blue-glow: rgba(79,142,247,0.25);
+      --white: #ffffff;
+      --white-70: rgba(255,255,255,0.7);
+      --white-40: rgba(255,255,255,0.4);
+      --white-10: rgba(255,255,255,0.06);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', -apple-system, sans-serif;
+      background-color: var(--navy);
+      color: var(--white);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ── SCROLLBAR ── */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--navy); }
+    ::-webkit-scrollbar-thumb { background: var(--navy-border); border-radius: 3px; }
+
+    /* ── UTILITY ── */
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+    .section { padding: 100px 0; }
+    .section-label {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--blue);
+      margin-bottom: 16px;
+    }
+    .section-title {
+      font-size: clamp(2rem, 5vw, 3rem);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      margin-bottom: 16px;
+    }
+    .section-sub {
+      font-size: 1.1rem;
+      color: var(--white-70);
+      max-width: 540px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 28px;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      border: none;
+      white-space: nowrap;
+    }
+    .btn-primary {
+      background: var(--blue);
+      color: var(--white);
+    }
+    .btn-primary:hover {
+      background: var(--blue-hover);
+      transform: translateY(-1px);
+      box-shadow: 0 8px 24px var(--blue-glow);
+    }
+    .btn-outline {
+      background: transparent;
+      color: var(--white);
+      border: 1.5px solid rgba(255,255,255,0.2);
+    }
+    .btn-outline:hover {
+      border-color: rgba(255,255,255,0.5);
+      background: var(--white-10);
+      transform: translateY(-1px);
+    }
+    .btn-wa {
+      background: #25D366;
+      color: var(--white);
+    }
+    .btn-wa:hover {
+      background: #1ebe5a;
+      transform: translateY(-1px);
+      box-shadow: 0 8px 24px rgba(37,211,102,0.3);
+    }
+    .btn-lg { padding: 16px 36px; font-size: 16px; border-radius: 14px; }
+
+    /* ── FADE-IN ANIMATION ── */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .fade-up.visible { opacity: 1; transform: translateY(0); }
+    .fade-up.delay-1 { transition-delay: 0.1s; }
+    .fade-up.delay-2 { transition-delay: 0.2s; }
+    .fade-up.delay-3 { transition-delay: 0.3s; }
+    .fade-up.delay-4 { transition-delay: 0.4s; }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      padding: 18px 0;
+      transition: background 0.3s ease, backdrop-filter 0.3s ease, padding 0.3s ease;
+    }
+    nav.scrolled {
+      background: rgba(10,15,30,0.85);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      padding: 12px 0;
+      border-bottom: 1px solid var(--navy-border);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .logo {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--white);
+      text-decoration: none;
+    }
+    .logo span { color: var(--blue); }
+    .nav-right { display: flex; align-items: center; gap: 12px; }
+    .nav-links { display: flex; gap: 28px; list-style: none; }
+    .nav-links a {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--white-70);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--white); }
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 4px;
+      background: none;
+      border: none;
+    }
+    .hamburger span {
+      display: block;
+      width: 22px;
+      height: 2px;
+      background: var(--white);
+      border-radius: 2px;
+      transition: all 0.3s ease;
+    }
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: var(--navy);
+      z-index: 99;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 32px;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a {
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--white);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .mobile-menu a:hover { color: var(--blue); }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding-top: 80px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 50% -10%, rgba(79,142,247,0.12) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 40% at 80% 80%, rgba(79,142,247,0.06) 0%, transparent 50%);
+      pointer-events: none;
+    }
+    .hero-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(79,142,247,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(79,142,247,0.04) 1px, transparent 1px);
+      background-size: 60px 60px;
+      pointer-events: none;
+    }
+    .hero-content { position: relative; z-index: 1; max-width: 780px; }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(79,142,247,0.1);
+      border: 1px solid rgba(79,142,247,0.3);
+      border-radius: 100px;
+      padding: 6px 16px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--blue);
+      margin-bottom: 28px;
+    }
+    .hero-badge::before {
+      content: '';
+      width: 6px; height: 6px;
+      background: var(--blue);
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(1.3); }
+    }
+    .hero-title {
+      font-size: clamp(2.6rem, 7vw, 4.8rem);
+      font-weight: 900;
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      margin-bottom: 24px;
+    }
+    .hero-title .highlight {
+      background: linear-gradient(135deg, #4F8EF7 0%, #7eb3ff 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero-sub {
+      font-size: clamp(1rem, 2.5vw, 1.2rem);
+      color: var(--white-70);
+      max-width: 540px;
+      margin-bottom: 40px;
+      line-height: 1.7;
+    }
+    .hero-ctas { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 56px; }
+    .hero-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 32px;
+      padding-top: 32px;
+      border-top: 1px solid var(--navy-border);
+    }
+    .stat-item {}
+    .stat-num {
+      font-size: 2rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--white);
+    }
+    .stat-label { font-size: 13px; color: var(--white-40); margin-top: 2px; }
+
+    /* ── HOW IT WORKS ── */
+    #como-funciona { background: var(--navy-light); }
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+      margin-top: 56px;
+      position: relative;
+    }
+    .steps-grid::before {
+      content: '';
+      position: absolute;
+      top: 52px;
+      left: calc(16.67% + 14px);
+      right: calc(16.67% + 14px);
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--navy-border), var(--navy-border), transparent);
+    }
+    .step-card {
+      background: var(--navy-card);
+      border: 1px solid var(--navy-border);
+      border-radius: 20px;
+      padding: 36px 28px;
+      text-align: center;
+      transition: border-color 0.3s, transform 0.3s;
+      position: relative;
+    }
+    .step-card:hover {
+      border-color: rgba(79,142,247,0.4);
+      transform: translateY(-4px);
+    }
+    .step-icon {
+      width: 64px; height: 64px;
+      background: linear-gradient(135deg, rgba(79,142,247,0.15), rgba(79,142,247,0.05));
+      border: 1px solid rgba(79,142,247,0.25);
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px;
+      font-size: 26px;
+    }
+    .step-num {
+      position: absolute;
+      top: 16px; right: 20px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: var(--blue);
+      opacity: 0.6;
+    }
+    .step-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .step-desc { font-size: 0.9rem; color: var(--white-70); line-height: 1.65; }
+
+    /* ── PRICING ── */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+      margin-top: 56px;
+      max-width: 780px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .pricing-card {
+      background: var(--navy-card);
+      border: 1px solid var(--navy-border);
+      border-radius: 24px;
+      padding: 40px 36px;
+      transition: border-color 0.3s, transform 0.3s, box-shadow 0.3s;
+    }
+    .pricing-card:hover {
+      border-color: rgba(79,142,247,0.4);
+      transform: translateY(-4px);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+    }
+    .pricing-card.featured {
+      border-color: rgba(79,142,247,0.4);
+      background: linear-gradient(135deg, rgba(79,142,247,0.08), var(--navy-card));
+    }
+    .card-tag {
+      display: inline-block;
+      background: rgba(79,142,247,0.15);
+      color: var(--blue);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 4px 12px;
+      border-radius: 100px;
+      margin-bottom: 20px;
+    }
+    .card-title { font-size: 1.2rem; font-weight: 700; margin-bottom: 8px; }
+    .card-price {
+      font-size: 3rem;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      margin-bottom: 4px;
+      color: var(--white);
+    }
+    .card-price span { font-size: 1.2rem; font-weight: 500; color: var(--white-70); }
+    .card-sub { font-size: 13px; color: var(--white-40); margin-bottom: 28px; }
+    .card-features { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+    .card-features li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+      color: var(--white-70);
+    }
+    .card-features li::before {
+      content: '';
+      width: 18px; height: 18px;
+      min-width: 18px;
+      background: rgba(79,142,247,0.15);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%234F8EF7'%3E%3Cpath d='M13.5 4.5L6.5 11.5L3 8'  stroke='%234F8EF7' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: 12px;
+    }
+    .no-contract {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 20px;
+      font-size: 12px;
+      color: #25D366;
+      font-weight: 600;
+    }
+
+    /* ── EXAMPLES / DEMOS ── */
+    #ejemplos { background: var(--navy-light); }
+    .demos-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 56px;
+    }
+    .demo-card {
+      background: var(--navy-card);
+      border: 1px solid var(--navy-border);
+      border-radius: 20px;
+      overflow: hidden;
+      transition: border-color 0.3s, transform 0.3s, box-shadow 0.3s;
+      cursor: pointer;
+    }
+    .demo-card:hover {
+      border-color: var(--blue);
+      transform: translateY(-6px);
+      box-shadow: 0 0 40px var(--blue-glow), 0 20px 60px rgba(0,0,0,0.4);
+    }
+    .demo-screen {
+      height: 200px;
+      display: flex;
+      flex-direction: column;
+      padding: 16px;
+      position: relative;
+      overflow: hidden;
+    }
+    .demo-screen-1 {
+      background: linear-gradient(135deg, #0d1b3e 0%, #1a2f5e 100%);
+    }
+    .demo-screen-2 {
+      background: linear-gradient(135deg, #1a0d2e 0%, #2d1a4a 100%);
+    }
+    .demo-screen-3 {
+      background: linear-gradient(135deg, #0d2e1a 0%, #1a4a2d 100%);
+    }
+    .demo-browser-bar {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      margin-bottom: 12px;
+    }
+    .demo-browser-dot {
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      opacity: 0.6;
+    }
+    .demo-browser-dot:nth-child(1) { background: #ff5f57; }
+    .demo-browser-dot:nth-child(2) { background: #febc2e; }
+    .demo-browser-dot:nth-child(3) { background: #28c840; }
+    .demo-url {
+      flex: 1;
+      background: rgba(255,255,255,0.08);
+      border-radius: 4px;
+      height: 16px;
+      margin-left: 8px;
+    }
+    .demo-content-lines { display: flex; flex-direction: column; gap: 6px; flex: 1; justify-content: center; }
+    .demo-line {
+      height: 6px;
+      border-radius: 3px;
+      background: rgba(255,255,255,0.12);
+    }
+    .demo-line.accent { background: rgba(79,142,247,0.5); }
+    .demo-line.wide { width: 80%; }
+    .demo-line.medium { width: 55%; }
+    .demo-line.short { width: 35%; }
+    .demo-line.fat { height: 10px; width: 70%; }
+    .demo-block {
+      position: absolute;
+      bottom: 16px; right: 16px;
+      width: 50px; height: 50px;
+      border-radius: 10px;
+      background: rgba(79,142,247,0.25);
+      border: 1px solid rgba(79,142,247,0.4);
+    }
+    .demo-info { padding: 20px 24px; }
+    .demo-biz { font-size: 15px; font-weight: 700; margin-bottom: 4px; }
+    .demo-location { font-size: 12px; color: var(--white-40); margin-bottom: 16px; }
+    .demo-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--blue);
+      text-decoration: none;
+      transition: gap 0.2s;
+    }
+    .demo-btn:hover { gap: 10px; }
+    .demos-cta {
+      text-align: center;
+      margin-top: 56px;
+    }
+    .demos-cta p {
+      font-size: 1.1rem;
+      color: var(--white-70);
+      margin-bottom: 20px;
+    }
+    .demos-cta strong { color: var(--white); }
+
+    /* ── REASSURANCE ── */
+    #garantia {
+      text-align: center;
+      background: linear-gradient(135deg, rgba(79,142,247,0.06), transparent);
+      border-top: 1px solid var(--navy-border);
+      border-bottom: 1px solid var(--navy-border);
+    }
+    #garantia .section-title { font-size: clamp(1.6rem, 4vw, 2.4rem); max-width: 700px; margin: 0 auto 12px; }
+    #garantia .section-sub { margin: 0 auto 36px; text-align: center; }
+    .guarantee-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+      margin-bottom: 36px;
+    }
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--white-10);
+      border: 1px solid var(--navy-border);
+      border-radius: 100px;
+      padding: 8px 18px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--white-70);
+    }
+    .chip-icon { font-size: 15px; }
+
+    /* ── FAQ ── */
+    .faq-list { margin-top: 56px; display: flex; flex-direction: column; gap: 12px; max-width: 760px; margin-left: auto; margin-right: auto; }
+    .faq-item {
+      background: var(--navy-card);
+      border: 1px solid var(--navy-border);
+      border-radius: 16px;
+      overflow: hidden;
+      transition: border-color 0.3s;
+    }
+    .faq-item.open { border-color: rgba(79,142,247,0.35); }
+    .faq-q {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 22px 28px;
+      cursor: pointer;
+      font-size: 15px;
+      font-weight: 600;
+      gap: 16px;
+      user-select: none;
+    }
+    .faq-q:hover { color: var(--blue); }
+    .faq-icon {
+      width: 28px; height: 28px; min-width: 28px;
+      border-radius: 50%;
+      border: 1.5px solid var(--navy-border);
+      display: flex; align-items: center; justify-content: center;
+      transition: transform 0.3s, border-color 0.3s, background 0.3s;
+      font-size: 16px;
+      line-height: 1;
+    }
+    .faq-item.open .faq-icon {
+      transform: rotate(45deg);
+      border-color: var(--blue);
+      background: rgba(79,142,247,0.1);
+      color: var(--blue);
+    }
+    .faq-a {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease, padding 0.3s ease;
+      padding: 0 28px;
+      font-size: 14px;
+      color: var(--white-70);
+      line-height: 1.75;
+    }
+    .faq-item.open .faq-a { max-height: 300px; padding: 0 28px 24px; }
+
+    /* ── FOOTER ── */
+    footer {
+      padding: 48px 0;
+      border-top: 1px solid var(--navy-border);
+      text-align: center;
+    }
+    .footer-logo { font-size: 20px; font-weight: 800; letter-spacing: -0.03em; margin-bottom: 16px; }
+    .footer-logo span { color: var(--blue); }
+    .footer-links { display: flex; justify-content: center; gap: 28px; margin-bottom: 16px; flex-wrap: wrap; }
+    .footer-links a { font-size: 14px; color: var(--white-40); text-decoration: none; transition: color 0.2s; }
+    .footer-links a:hover { color: var(--white); }
+    .footer-copy { font-size: 13px; color: var(--white-40); }
+
+    /* ── FLOATING WA ── */
+    .float-wa {
+      position: fixed;
+      bottom: 28px; right: 28px;
+      z-index: 200;
+      width: 58px; height: 58px;
+      background: #25D366;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 24px rgba(37,211,102,0.4);
+      text-decoration: none;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .float-wa:hover { transform: scale(1.1); box-shadow: 0 10px 32px rgba(37,211,102,0.5); }
+    .float-wa svg { width: 30px; height: 30px; fill: white; }
+    .float-wa-ring {
+      position: absolute;
+      inset: -8px;
+      border-radius: 50%;
+      border: 2px solid rgba(37,211,102,0.4);
+      animation: ring 2.5s ease infinite;
+    }
+    @keyframes ring {
+      0% { transform: scale(1); opacity: 0.8; }
+      100% { transform: scale(1.5); opacity: 0; }
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      .section { padding: 72px 0; }
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .steps-grid { grid-template-columns: 1fr; gap: 16px; }
+      .steps-grid::before { display: none; }
+      .pricing-grid { grid-template-columns: 1fr; max-width: 420px; }
+      .demos-grid { grid-template-columns: 1fr; }
+      .hero-stats { gap: 20px; }
+      .hero-ctas { flex-direction: column; align-items: flex-start; }
+    }
+    @media (max-width: 480px) {
+      .container { padding: 0 16px; }
+      .float-wa { bottom: 20px; right: 20px; width: 52px; height: 52px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── FLOATING WHATSAPP ── -->
+<a href="https://wa.me/34631994206" target="_blank" rel="noopener noreferrer" class="float-wa" aria-label="Contactar por WhatsApp">
+  <div class="float-wa-ring"></div>
+  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+  </svg>
+</a>
+
+<!-- ── NAV ── -->
+<nav id="navbar">
+  <div class="container nav-inner">
+    <a href="#" class="logo">Lume<span>Media</span></a>
+    <nav>
+      <ul class="nav-links">
+        <li><a href="#como-funciona">Cómo funciona</a></li>
+        <li><a href="#precios">Precios</a></li>
+        <li><a href="#ejemplos">Ejemplos</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+    </nav>
+    <div class="nav-right">
+      <a href="https://wa.me/34631994206" target="_blank" rel="noopener noreferrer" class="btn btn-wa" style="padding:10px 18px; font-size:13px; border-radius:10px;">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        WhatsApp
+      </a>
+      <button class="hamburger" id="hamburger" aria-label="Menú">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- ── MOBILE MENU ── -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#como-funciona" class="mobile-link">Cómo funciona</a>
+  <a href="#precios" class="mobile-link">Precios</a>
+  <a href="#ejemplos" class="mobile-link">Ejemplos</a>
+  <a href="#faq" class="mobile-link">FAQ</a>
+  <a href="https://wa.me/34631994206" target="_blank" rel="noopener noreferrer" class="btn btn-wa btn-lg">Hablar por WhatsApp</a>
+</div>
+
+<!-- ── HERO ── -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="container">
+    <div class="hero-content">
+      <div class="hero-badge fade-up">Agencia web · Madrid &amp; Barcelona</div>
+      <h1 class="hero-title fade-up delay-1">
+        Tu negocio merece<br/>
+        <span class="highlight">estar en internet</span>
+      </h1>
+      <p class="hero-sub fade-up delay-2">
+        Diseñamos tu página web y te la mostramos antes de que pagues nada. Sin riesgo, sin contratos, sin sorpresas.
+      </p>
+      <div class="hero-ctas fade-up delay-3">
+        <a href="#como-funciona" class="btn btn-primary btn-lg">Ver cómo funciona →</a>
+        <a href="https://wa.me/34631994206" target="_blank" rel="noopener noreferrer" class="btn btn-wa btn-lg">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Hablar por WhatsApp
+        </a>
+      </div>
+      <div class="hero-stats fade-up delay-4">
+        <div class="stat-item">
+          <div class="stat-num">+120</div>
+          <div class="stat-label">webs entregadas</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">48h</div>
+          <div class="stat-label">demo lista</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">€0</div>
+          <div class="stat-label">para ver tu demo</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">100%</div>
+          <div class="stat-label">sin permanencia</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── HOW IT WORKS ── -->
+<section id="como-funciona" class="section">
+  <div class="container">
+    <div class="fade-up">
+      <span class="section-label">El proceso</span>
+      <h2 class="section-title">Así de simple</h2>
+      <p class="section-sub">Tres pasos y tu negocio ya tiene presencia online. Sin complicaciones, sin tecnicismos.</p>
+    </div>
+    <div class="steps-grid">
+      <div class="step-card fade-up delay-1">
+        <span class="step-num">01</span>
+        <div class="step-icon">🔍</div>
+        <h3 class="step-title">Encontramos tu negocio</h3>
+        <p class="step-desc">Buscamos negocios locales sin web — dentistas, restaurantes, abogados, talleres — y los contactamos directamente por WhatsApp.</p>
+      </div>
+      <div class="step-card fade-up delay-2">
+        <span class="step-num">02</span>
+        <div class="step-icon">✨</div>
+        <h3 class="step-title">Creamos tu demo gratis</h3>
+        <p class="step-desc">En menos de 48 horas diseñamos una web personalizada con el nombre de tu negocio, fotos reales e información actualizada.</p>
+      </div>
+      <div class="step-card fade-up delay-3">
+        <span class="step-num">03</span>
+        <div class="step-icon">🚀</div>
+        <h3 class="step-title">Tú decides</h3>
+        <p class="step-desc">Si te gusta, la activamos. Si no, no pasa nada. Cero riesgo, cero presión. Tu negocio, tu decisión.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── PRICING ── -->
+<section id="precios" class="section">
+  <div class="container">
+    <div class="fade-up" style="text-align:center;">
+      <span class="section-label">Precios</span>
+      <h2 class="section-title">Todo incluido desde €297</h2>
+      <p class="section-sub" style="margin:0 auto;">Sin letras pequeñas. Sin costes ocultos. Pagas solo si te convence la demo.</p>
+    </div>
+    <div class="pricing-grid">
+      <div class="pricing-card fade-up delay-1">
+        <span class="card-tag">Pago único</span>
+        <h3 class="card-title">Activación</h3>
+        <div class="card-price">€297</div>
+        <p class="card-sub">pago único, sin más compromisos</p>
+        <ul class="card-features">
+          <li>Dominio propio (.com)</li>
+          <li>Diseño 100% personalizado</li>
+          <li>Versión móvil perfecta</li>
+          <li>SSL incluido (https://)</li>
+          <li>Entrega en 48 horas</li>
+        </ul>
+      </div>
+      <div class="pricing-card featured fade-up delay-2">
+        <span class="card-tag">Recomendado</span>
+        <h3 class="card-title">Mantenimiento mensual</h3>
+        <div class="card-price">€49<span>/mes</span></div>
+        <p class="card-sub">incluido con la activación, cancela cuando quieras</p>
+        <ul class="card-features">
+          <li>Hosting de alta velocidad</li>
+          <li>Actualizaciones de contenido</li>
+          <li>Soporte directo por WhatsApp</li>
+          <li>Copias de seguridad diarias</li>
+          <li>Renovación de dominio incluida</li>
+        </ul>
+        <div class="no-contract">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          Sin permanencia — cancela cuando quieras
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── DEMO EXAMPLES ── -->
+<section id="ejemplos" class="section">
+  <div class="container">
+    <div class="fade-up">
+      <span class="section-label">Trabajos recientes</span>
+      <h2 class="section-title">Webs que hemos creado</h2>
+      <p class="section-sub">Cada web es única. Diseñada a medida para el negocio, la ciudad y el sector.</p>
+    </div>
+    <div class="demos-grid">
+
+      <div class="demo-card fade-up delay-1">
+        <div class="demo-screen demo-screen-1">
+          <div class="demo-browser-bar">
+            <div class="demo-browser-dot"></div>
+            <div class="demo-browser-dot"></div>
+            <div class="demo-browser-dot"></div>
+            <div class="demo-url"></div>
+          </div>
+          <div class="demo-content-lines">
+            <div class="demo-line fat accent"></div>
+            <div class="demo-line wide"></div>
+            <div class="demo-line medium"></div>
+            <div style="height:8px;"></div>
+            <div class="demo-line short" style="background:rgba(79,142,247,0.4);height:28px;border-radius:6px;"></div>
+          </div>
+          <div class="demo-block"></div>
+        </div>
+        <div class="demo-info">
+          <div class="demo-biz">Clínica Dental García</div>
+          <div class="demo-location">📍 Madrid, Centro</div>
+          <a href="#" class="demo-btn">Ver demo <span>→</span></a>
+        </div>
+      </div>
+
+      <div class="demo-card fade-up delay-2">
+        <div class="demo-screen demo-screen-2">
+          <div class="demo-browser-bar">
+            <div class="demo-browser-dot"></div>
+            <div class="demo-browser-dot"></div>
+            <div class="demo-browser-dot"></div>
+            <div class="demo-url"></div>
+          </div>
+          <div class="demo-content-lines">
+            <div class="demo-line fat" style="background:rgba(180,100,255,0.5);"></div>
+            <div class="demo-line wide"></div>
+            <div class="demo-line medium"></div>
+            <div style="height:8px;"></div>
+            <div class="demo-line short" style="background:rgba(180,100,255,0.4);height:28px;border-radius:6px;"></div>
+          </div>
+          <div class="demo-block" style="background:rgba(180,100,255,0.2);border-color:rgba(180,100,255,0.4);"></div>
+        </div>
+        <div class="demo-info">
+          <div class="demo-biz">Restaurante El Rincón</div>
+          <div class="demo-location">📍 Barcelona, Gràcia</div>
+          <a href="#" class="demo-btn">Ver demo <span>→</span></a>
+        </div>
+      </div>
+
+      <div class="demo-card fade-up delay-3">
+        <div class="demo-screen demo-screen-3">
+          <div class="demo-browser-bar">
+            <div class="demo-browser-dot"></div>
+            <div class="demo-browser-dot"></div>
+            <div class="demo-browser-dot"></div>
+            <div class="demo-url"></div>
+          </div>
+          <div class="demo-content-lines">
+            <div class="demo-line fat" style="background:rgba(50,200,100,0.5);"></div>
+            <div class="demo-line wide"></div>
+            <div class="demo-line medium"></div>
+            <div style="height:8px;"></div>
+            <div class="demo-line short" style="background:rgba(50,200,100,0.4);height:28px;border-radius:6px;"></div>
+          </div>
+          <div class="demo-block" style="background:rgba(50,200,100,0.15);border-color:rgba(50,200,100,0.4);"></div>
+        </div>
+        <div class="demo-info">
+          <div class="demo-biz">Asesoría López</div>
+          <div class="demo-location">📍 Valencia, Ruzafa</div>
+          <a href="#" class="demo-btn">Ver demo <span>→</span></a>
+        </div>
+      </div>
+
+    </div>
+    <div class="demos-cta fade-up">
+      <p>¿Quieres ver cómo quedaría <strong>la tuya</strong>?</p>
+      <a href="https://wa.me/34631994206" target="_blank" rel="noopener noreferrer" class="btn btn-wa btn-lg">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Pedir mi demo gratis
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ── REASSURANCE ── -->
+<section id="garantia" class="section">
+  <div class="container">
+    <div class="fade-up">
+      <h2 class="section-title">Sin contratos. Sin sorpresas.<br/>Si no te gusta tu demo, no pagas nada.</h2>
+      <p class="section-sub">Trabajamos así porque confiamos en lo que hacemos. Tú solo pagas cuando estás convencido.</p>
+    </div>
+    <div class="guarantee-chips fade-up delay-1">
+      <div class="chip"><span class="chip-icon">🔒</span> Demo sin pago previo</div>
+      <div class="chip"><span class="chip-icon">📅</span> Sin permanencia</div>
+      <div class="chip"><span class="chip-icon">⚡</span> Entrega en 48 horas</div>
+      <div class="chip"><span class="chip-icon">💬</span> Soporte por WhatsApp</div>
+      <div class="chip"><span class="chip-icon">🌐</span> Tu dominio, siempre tuyo</div>
+    </div>
+    <div style="text-align:center;" class="fade-up delay-2">
+      <a href="https://wa.me/34631994206" target="_blank" rel="noopener noreferrer" class="btn btn-wa btn-lg">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Quiero ver mi demo gratis
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ── FAQ ── -->
+<section id="faq" class="section">
+  <div class="container">
+    <div class="fade-up" style="text-align:center;">
+      <span class="section-label">FAQ</span>
+      <h2 class="section-title">Preguntas frecuentes</h2>
+    </div>
+    <div class="faq-list">
+
+      <div class="faq-item fade-up delay-1">
+        <div class="faq-q">
+          ¿Cómo es posible que hagáis la web antes de cobrar?
+          <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-a">
+          Usamos tecnología propia que nos permite montar demos personalizadas en muy poco tiempo. Si te convence, genial — activamos la web y empezamos a trabajar juntos. Si no, no hay problema: nosotros seguimos adelante y tú no pierdes nada. Es nuestro riesgo, no el tuyo.
+        </div>
+      </div>
+
+      <div class="faq-item fade-up delay-2">
+        <div class="faq-q">
+          ¿Necesito saber de tecnología para tener una web?
+          <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-a">
+          Para nada. Nosotros nos encargamos de absolutamente todo — diseño, dominio, hosting, seguridad y mantenimiento. Tú solo nos dices si el resultado te gusta. Si quieres cambiar algo, nos lo dices por WhatsApp y lo hacemos.
+        </div>
+      </div>
+
+      <div class="faq-item fade-up delay-3">
+        <div class="faq-q">
+          ¿Puedo cancelar el mantenimiento cuando quiera?
+          <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-a">
+          Sí, en cualquier momento. No hay contratos, no hay permanencia, no hay penalizaciones. Si en algún momento decides que ya no quieres el mantenimiento, nos lo dices y listo. Sin drama.
+        </div>
+      </div>
+
+      <div class="faq-item fade-up delay-4">
+        <div class="faq-q">
+          ¿Cuánto tarda en estar lista mi web definitiva?
+          <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-a">
+          Una vez que confirmas que quieres activarla, tu web está online en 48 horas. La demo ya la tienes antes de decidir, así que prácticamente puedes ver el resultado final desde el primer momento.
+        </div>
+      </div>
+
+      <div class="faq-item fade-up">
+        <div class="faq-q">
+          ¿Qué pasa con mi dominio si algún día cancelo?
+          <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-a">
+          El dominio es tuyo desde el primer día. Si decides salir, te transferimos el dominio a tu nombre sin coste adicional. Nunca te quedas sin él, porque es tu marca online.
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="container">
+    <div class="footer-logo">Lume<span>Media</span></div>
+    <div class="footer-links">
+      <a href="https://wa.me/34631994206" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+      <a href="#como-funciona">Cómo funciona</a>
+      <a href="#precios">Precios</a>
+      <a href="#faq">FAQ</a>
+    </div>
+    <p class="footer-copy">© 2026 Lume Media · lumemedia.online · Hecho con cuidado en España 🇪🇸</p>
+  </div>
+</footer>
+
+<script>
+  // ── NAVBAR SCROLL ──
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 40);
+  }, { passive: true });
+
+  // ── HAMBURGER MENU ──
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobileMenu');
+  hamburger.addEventListener('click', () => {
+    hamburger.classList.toggle('open');
+    mobileMenu.classList.toggle('open');
+    document.body.style.overflow = mobileMenu.classList.contains('open') ? 'hidden' : '';
+  });
+  document.querySelectorAll('.mobile-link').forEach(link => {
+    link.addEventListener('click', () => {
+      hamburger.classList.remove('open');
+      mobileMenu.classList.remove('open');
+      document.body.style.overflow = '';
+    });
+  });
+
+  // ── FAQ ACCORDION ──
+  document.querySelectorAll('.faq-item').forEach(item => {
+    item.querySelector('.faq-q').addEventListener('click', () => {
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+      if (!isOpen) item.classList.add('open');
+    });
+  });
+
+  // ── SCROLL FADE-IN ──
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
